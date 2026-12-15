@@ -2,6 +2,7 @@
   "name": "founder-profiles-mcp",
   "version": "0.2.1",
   "description": "Unofficial MCP server for the Founder Profiles library (founderprofiles.ai): read founder biographies and compare a person's background with founders from history.",
+  "license": "MIT",
   "type": "module",
   "private": true,
   "repository": {

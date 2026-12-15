@@ -287,4 +287,6 @@ If you are from Nova Global and would like this project changed or taken down, p
 
 ## License
 
-No license has been chosen yet, so all rights are reserved until one is added.
+The code in this repository is open source under the [MIT License](LICENSE).
+
+The license covers this project's code only. It does not cover the Founder Profiles biographies, which belong to Nova Global and are not part of this repository.
