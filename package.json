@@ -1,0 +1,30 @@
+{
+  "name": "founder-profiles-mcp",
+  "version": "0.2.0",
+  "description": "Unofficial MCP server for the Founder Profiles library (founderprofiles.ai): read founder biographies and compare a person's background with founders from history.",
+  "type": "module",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LTRCRYP/founder-profiles-mcp.git"
+  },
+  "bin": {
+    "founder-profiles-mcp": "src/server.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "start:http": "node src/server.js --http",
+    "postinstall": "node scripts/postinstall.js",
+    "test": "node --test test/analysis.test.js test/e2e.test.js",
+    "smoke": "node test/smoke-live.js",
+    "sync": "node src/server.js sync"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "playwright": "1.63.0",
+    "zod": "^4.6.7"
+  }
+}
