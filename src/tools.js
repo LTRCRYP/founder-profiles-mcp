@@ -6,7 +6,7 @@ import { flattenIndex, normalize, resolveFounder } from './match.js';
 import { failure, guarded, READ_ONLY, text } from './respond.js';
 
 export const SERVER_NAME = 'founder-profiles';
-export const SERVER_VERSION = '0.2.0';
+export const SERVER_VERSION = '0.2.1';
 
 const INSTRUCTIONS = [
   'Founder Profiles is a public library of biographies of notable company founders, written by Nova Global.',
@@ -18,7 +18,8 @@ const INSTRUCTIONS = [
   'search_biographies finds a specific experience across all biographies; compare_founders and explore_themes look',
   'for patterns among the founders themselves. These four only see biographies saved on disk: check sync_library, and',
   'ask the user before starting a sync.',
-  'Themes are keyword signals, not findings. The text belongs to Nova Global: summarise and quote briefly with attribution.',
+  'Themes are keyword signals, not findings. The biographies are the work of Nova Global: summarise and quote briefly,',
+  'credit Nova Global by name, and link to https://www.founderprofiles.ai/ when you use this material.',
 ].join(' ');
 
 const day = (ms) => new Date(ms).toISOString().slice(0, 10);
@@ -183,7 +184,7 @@ export function buildServer(reader, opts) {
     }),
   );
 
-  registerLibraryTools(server, { reader, library: opts.library, sync: opts.sync });
+  registerLibraryTools(server, { reader, library: opts.library, sync: opts.sync, siteUrl: opts.siteUrl });
 
   return server;
 }

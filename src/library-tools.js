@@ -30,7 +30,9 @@ function coverageLine(loaded, verb) {
  * @param {import('@modelcontextprotocol/sdk/server/mcp.js').McpServer} server
  * @param {{ reader: object, library: import('./library.js').Library, sync: import('./library.js').LibrarySync }} deps
  */
-export function registerLibraryTools(server, { reader, library, sync }) {
+export function registerLibraryTools(server, { reader, library, sync, siteUrl }) {
+  const CREDIT = `_Passages are from biographies written by Nova Global. Read the originals at ${siteUrl}_`;
+
   async function loadLibrary() {
     const loaded = await library.load();
     if (loaded.saved === 0) {
@@ -121,7 +123,7 @@ export function registerLibraryTools(server, { reader, library, sync }) {
       const body = results
         .map((r) => `## ${heading(r.doc)}\n${r.passages.map((p) => `- ${para(p.p)}: ${p.snippet}`).join('\n')}`)
         .join('\n\n');
-      return text(`${head} ${results.length} founder${results.length === 1 ? '' : 's'} match "${query}", best first.\n\n${body}`);
+      return text(`${head} ${results.length} founder${results.length === 1 ? '' : 's'} match "${query}", best first.\n\n${body}\n\n${CREDIT}`);
     }),
   );
 
@@ -171,6 +173,7 @@ export function registerLibraryTools(server, { reader, library, sync }) {
         if (r.passage) block.push(`Closest passage (${para(r.passage.p)}; shared words: ${r.sharedTerms.join(', ')}): ${r.passage.snippet}`);
         lines.push(block.join('\n'));
       });
+      lines.push(CREDIT);
       return text(lines.join('\n\n'));
     }),
   );
@@ -227,6 +230,7 @@ export function registerLibraryTools(server, { reader, library, sync }) {
             partial.map((id) => `- ${themeLabel(id)}: ${docs.filter((d) => d.themes.has(id)).map((d) => d.name).join(', ')}`).join('\n'),
         );
       }
+      lines.push(CREDIT);
       return text(lines.join('\n\n'));
     }),
   );
@@ -262,7 +266,8 @@ export function registerLibraryTools(server, { reader, library, sync }) {
       const body = shown.map((d) => `- **${heading(d)}** ${para(d.themes.get(found.id)[0].p)}: ${d.themes.get(found.id)[0].snippet}`).join('\n');
       return text(
         `${head}\n${SIGNALS_NOTE}\n\n${found.label}: ${hits.length} of ${docs.length} founders.\n\n${body}` +
-          (hits.length > shown.length ? `\n\n…and ${hits.length - shown.length} more: ${hits.slice(40).map((d) => d.name).join(', ')}.` : ''),
+          (hits.length > shown.length ? `\n\n…and ${hits.length - shown.length} more: ${hits.slice(40).map((d) => d.name).join(', ')}.` : '') +
+          `\n\n${CREDIT}`,
       );
     }),
   );

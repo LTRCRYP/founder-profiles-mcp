@@ -1,6 +1,8 @@
 # founder-profiles-mcp
 
-An MCP server that lets an AI assistant such as Claude read [Founder Profiles](https://www.founderprofiles.ai/), Nova Global's public library of founder biographies, and compare a person's background with founders from history.
+An MCP server that lets an AI assistant such as Claude read [Founder Profiles](https://www.founderprofiles.ai/) and compare a person's background with founders from history.
+
+**Founder Profiles is the work of [Nova Global](https://www.nova.nexus/).** They researched, wrote and published every biography in the library. The original site is the place to read them: **[founderprofiles.ai](https://www.founderprofiles.ai/)**. This project only gives an assistant a way to read that site.
 
 > **Unofficial.** This project is not affiliated with, endorsed by, or supported by Nova Global. The biographies are theirs; this repository contains none of their text.
 
@@ -264,6 +266,14 @@ npm run smoke    # live check against the real site
 | `src/tools.js`, `src/library-tools.js` | The MCP tools. |
 | `src/analysis.js` | Search, themes, facts and ranking. |
 | `src/library.js` | The saved library and the sync. |
+
+## Credits
+
+- **[Founder Profiles](https://www.founderprofiles.ai/) by [Nova Global](https://www.nova.nexus/).** The library, the research and every biography are theirs. Nova Global is a talent investing firm, and Founder Profiles is its library of biographies of notable founders, each following its subject from birth to the founding of their company.
+- **The sources behind each biography.** Every biography cites the articles, interviews and other sources it draws on. `get_sources` returns that list, so an assistant can credit them too.
+- **Tools.** Built with the [Model Context Protocol TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) and [Playwright](https://playwright.dev/).
+
+Every biography and every quoted passage the server returns ends with a line crediting Nova Global and linking to the site. If you share something an assistant wrote using this server, please keep that credit and link to [founderprofiles.ai](https://www.founderprofiles.ai/).
 
 ## Using it considerately
 

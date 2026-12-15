@@ -36,7 +36,7 @@ export function formatBiography(bio, opts) {
   parts.push(bio.paragraphs.join('\n\n'));
   if (opts.includeSources !== false) parts.push(`## Sources\n${formatSources(bio.sources)}`);
   parts.push(
-    `_Biography by Nova Global, read from ${opts.siteUrl} on ${new Date(bio.fetchedAt).toISOString().slice(0, 10)}. ` +
+    `_Biography written by Nova Global. Read the original at ${opts.siteUrl} (read on ${new Date(bio.fetchedAt).toISOString().slice(0, 10)}). ` +
       'Bracketed numbers point to the sources list._',
   );
   return parts.join('\n\n');

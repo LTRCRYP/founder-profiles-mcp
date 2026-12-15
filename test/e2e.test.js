@@ -119,7 +119,7 @@ describe('over stdio', () => {
       assert.ok(out.includes(`\n\n${want}\n\n`), `paragraph not reproduced exactly:\n${want}`);
     }
     f.sources.forEach((s, i) => assert.ok(out.includes(`${i + 1}. ${s.title} — ${s.url}`)));
-    assert.ok(out.includes('Biography by Nova Global'));
+    assert.ok(out.includes(`_Biography written by Nova Global. Read the original at ${fixture.url} (read on `));
 
     const extractedWords = f.paragraphs.map(expectedParagraph).join(' ').replace(/\[\d+\]/g, '').replace(/\]\([^)]*\)/g, '').split(/\s+/).filter(Boolean).length;
     assert.equal(extractedWords, f.words, 'fixture sanity: page word count equals text word count');
@@ -300,6 +300,7 @@ describe('comparing people with founders (saved library)', () => {
     const names = [...out.matchAll(/^## \d+\. (.+?) — /gm)].map((m) => m[1]);
     assert.deepEqual(names, ['Mara Okafor', 'Théo Marchetti', 'Elias Thornbury'], 'only founders with real overlap, best first');
     assert.ok(!out.includes('[1]'), 'citation markers should not leak into passages');
+    assert.ok(out.endsWith(`_Passages are from biographies written by Nova Global. Read the originals at ${fixture.url}_`), 'credit line missing');
   });
 
   test('find_common_ground honours exclude and decade, and admits when it has little to go on', async () => {
@@ -320,6 +321,7 @@ describe('comparing people with founders (saved library)', () => {
     assert.match(phrase, /1 founder match/);
     assert.ok(phrase.includes('## Sam Rivera — Quillbase (2020s)'));
     assert.match(toolText(await call('search_biographies', { query: 'zeppelin' })), /No passage matches "zeppelin"/);
+    for (const quoted of [forces, phrase]) assert.match(quoted, /Passages are from biographies written by Nova Global\. Read the originals at http[^\n]*_$/);
     assert.match(toolText(await call('search_biographies', { query: 'served army navy', decade: '1950s' })), /1 founder match/);
   });
 
@@ -332,6 +334,7 @@ describe('comparing people with founders (saved library)', () => {
     const rest = out.split('## Not shared by all')[1];
     assert.ok(rest.includes('- Programming or electronics from childhood: Sam Rivers'));
     assert.ok(rest.includes('- A parent was an engineer, scientist or academic: Walter Brandt'));
+    assert.match(out, /Passages are from biographies written by Nova Global\. Read the originals at http[^\n]*_$/);
     const vague = await call('compare_founders', { names: ['Sam', 'Walter Brandt'] });
     assert.equal(vague.isError, true);
     assert.match(toolText(vague), /"Sam" does not identify one founder/);
@@ -344,6 +347,7 @@ describe('comparing people with founders (saved library)', () => {
     const one = toolText(await call('explore_themes', { theme: 'left school' }));
     assert.ok(one.includes('Left school or university early: 2 of 11 founders.'));
     assert.ok(one.includes('- **Mara Okafor — Lumen Loop (2020s)** ¶2:') && one.includes('- **Théo Marchetti — Atelier Nord (2020s)** ¶2:'));
+    assert.match(one, /Passages are from biographies written by Nova Global\. Read the originals at http[^\n]*_$/);
     assert.ok(toolText(await call('explore_themes', { theme: 'dropout', decade: '1990s' })).includes('No saved biography shows'));
     const unknown = await call('explore_themes', { theme: 'astrology' });
     assert.equal(unknown.isError, true);
